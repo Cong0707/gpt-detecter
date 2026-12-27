@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpt-detecter"
+version = "0.1.0"
+description = "Detect degraded GPT-6.3-Astra-style DSH run_code calls from calibrated code style features"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Cong0707"}]
+dependencies = [
+  "numpy>=1.24",
+  "joblib>=1.3",
+  "scikit-learn>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Cong0707/gpt-detecter"
+Repository = "https://github.com/Cong0707/gpt-detecter"
+
+[project.scripts]
+gpt-detecter = "gpt_detecter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gpt_detecter*"]
+
+[tool.setuptools.package-data]
+gpt_detecter = ["artifacts/*"]

@@ -1,0 +1,6 @@
+{
+  "code": "const r=await tools.pwsh({description:'check file',command:'cat workspace/demo/readme.md'});inspect(r.stdout?r.stdout.text:r);",
+  "description": "查看文件内容",
+  "synthetic": true,
+  "note": "Synthetic illustrative example. It contains no real session data; it exists only to demonstrate the input format and model behavior."
+}

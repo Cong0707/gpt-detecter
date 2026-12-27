@@ -1,0 +1,1103 @@
+{
+ "created": "2026-12-27 17:59:30",
+ "source": "DSH Astra run_code 2026-12-12..12-27; labels golden=12-18/19 (n=410) vs rest (n=9732)",
+ "features": [
+  "code_len",
+  "code_nonspace_len",
+  "code_lines",
+  "code_max_line",
+  "code_avg_line",
+  "desc_len",
+  "desc_words",
+  "desc_cn_chars",
+  "desc_verb_count",
+  "code_cn_chars",
+  "code_backticks",
+  "code_semicolons",
+  "static_tool_calls",
+  "unique_tools",
+  "tool_read",
+  "tool_glob",
+  "tool_grep",
+  "tool_pwsh",
+  "tool_timeline",
+  "tool_get_goal",
+  "tool_jobs",
+  "tool_write",
+  "tool_inspect_calls",
+  "helper_defs",
+  "async_count",
+  "await_count",
+  "promise_all",
+  "for_loops",
+  "while_loops",
+  "map_count",
+  "foreach_count",
+  "filter_count",
+  "slice_count",
+  "join_count",
+  "split_count",
+  "json_ops",
+  "object_keys",
+  "array_from",
+  "question_marks",
+  "colon_count",
+  "quote_double",
+  "quote_single",
+  "assistant_text_len",
+  "assistant_reasoning_len",
+  "assistant_reasoning_blocks",
+  "assistant_tool_blocks",
+  "assistant_output_tokens"
+ ],
+ "golden_n": 410,
+ "degraded_n": 9732,
+ "univariate_top": [
+  {
+   "feature": "question_marks",
+   "auc": 0.9874,
+   "golden_median": 23.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "tool_inspect_calls",
+   "auc": 0.9774,
+   "golden_median": 8.0,
+   "recent_median": 1.0
+  },
+  {
+   "feature": "slice_count",
+   "auc": 0.9773,
+   "golden_median": 11.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "colon_count",
+   "auc": 0.9768,
+   "golden_median": 66.0,
+   "recent_median": 4.0
+  },
+  {
+   "feature": "code_nonspace_len",
+   "auc": 0.9745,
+   "golden_median": 6428.0,
+   "recent_median": 542.0
+  },
+  {
+   "feature": "code_len",
+   "auc": 0.9701,
+   "golden_median": 6668.0,
+   "recent_median": 561.0
+  },
+  {
+   "feature": "code_max_line",
+   "auc": 0.9685,
+   "golden_median": 5707.5,
+   "recent_median": 506.0
+  },
+  {
+   "feature": "quote_single",
+   "auc": 0.9676,
+   "golden_median": 202.0,
+   "recent_median": 14.0
+  },
+  {
+   "feature": "unique_tools",
+   "auc": 0.9536,
+   "golden_median": 7.0,
+   "recent_median": 1.0
+  },
+  {
+   "feature": "static_tool_calls",
+   "auc": 0.9503,
+   "golden_median": 9.0,
+   "recent_median": 1.0
+  },
+  {
+   "feature": "tool_timeline",
+   "auc": 0.9499,
+   "golden_median": 1.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "code_semicolons",
+   "auc": 0.9497,
+   "golden_median": 43.5,
+   "recent_median": 5.0
+  },
+  {
+   "feature": "code_avg_line",
+   "auc": 0.9426,
+   "golden_median": 5262.5,
+   "recent_median": 488.0
+  },
+  {
+   "feature": "split_count",
+   "auc": 0.9422,
+   "golden_median": 3.5,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "join_count",
+   "auc": 0.9418,
+   "golden_median": 4.5,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "object_keys",
+   "auc": 0.9406,
+   "golden_median": 5.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "helper_defs",
+   "auc": 0.9391,
+   "golden_median": 8.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "tool_glob",
+   "auc": 0.9386,
+   "golden_median": 2.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "filter_count",
+   "auc": 0.9355,
+   "golden_median": 3.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "map_count",
+   "auc": 0.9333,
+   "golden_median": 5.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "await_count",
+   "auc": 0.9205,
+   "golden_median": 10.0,
+   "recent_median": 2.0
+  },
+  {
+   "feature": "async_count",
+   "auc": 0.919,
+   "golden_median": 5.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "assistant_output_tokens",
+   "auc": 0.9152,
+   "golden_median": 2590.0,
+   "recent_median": 570.0
+  },
+  {
+   "feature": "assistant_text_len",
+   "auc": 0.9039,
+   "golden_median": 61.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "quote_double",
+   "auc": 0.8664,
+   "golden_median": 58.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "tool_pwsh",
+   "auc": 0.8465,
+   "golden_median": 1.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "code_cn_chars",
+   "auc": 0.8394,
+   "golden_median": 75.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "tool_jobs",
+   "auc": 0.8327,
+   "golden_median": 1.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "tool_read",
+   "auc": 0.8103,
+   "golden_median": 1.0,
+   "recent_median": 0.0
+  },
+  {
+   "feature": "promise_all",
+   "auc": 0.8023,
+   "golden_median": 1.0,
+   "recent_median": 0.0
+  }
+ ],
+ "golden_stats": {
+  "code_len": {
+   "p10": 3639.6,
+   "p25": 4677.75,
+   "p50": 6668.0,
+   "p75": 9288.75,
+   "p90": 12046.8,
+   "mean": 7683.25
+  },
+  "code_nonspace_len": {
+   "p10": 3551.6,
+   "p25": 4430.25,
+   "p50": 6428.0,
+   "p75": 8799.25,
+   "p90": 11243.0,
+   "mean": 7224.75
+  },
+  "code_lines": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 5.0,
+   "mean": 2.08
+  },
+  "code_max_line": {
+   "p10": 2946.9,
+   "p25": 3999.0,
+   "p50": 5707.5,
+   "p75": 7924.25,
+   "p90": 10369.2,
+   "mean": 6336.2
+  },
+  "code_avg_line": {
+   "p10": 1940.2,
+   "p25": 3553.75,
+   "p50": 5262.5,
+   "p75": 7543.75,
+   "p90": 9920.1,
+   "mean": 5767.62
+  },
+  "desc_len": {
+   "p10": 15.0,
+   "p25": 16.0,
+   "p50": 17.0,
+   "p75": 19.0,
+   "p90": 20.1,
+   "mean": 17.55
+  },
+  "desc_words": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 1.21
+  },
+  "desc_cn_chars": {
+   "p10": 15.0,
+   "p25": 15.0,
+   "p50": 17.0,
+   "p75": 18.0,
+   "p90": 19.0,
+   "mean": 16.65
+  },
+  "desc_verb_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.6
+  },
+  "code_cn_chars": {
+   "p10": 15.9,
+   "p25": 31.0,
+   "p50": 75.0,
+   "p75": 150.75,
+   "p90": 340.1,
+   "mean": 162.63
+  },
+  "code_backticks": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 2.33
+  },
+  "code_semicolons": {
+   "p10": 20.0,
+   "p25": 28.0,
+   "p50": 43.5,
+   "p75": 65.0,
+   "p90": 96.3,
+   "mean": 62.8
+  },
+  "static_tool_calls": {
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 9.0,
+   "p75": 11.0,
+   "p90": 13.0,
+   "mean": 8.95
+  },
+  "unique_tools": {
+   "p10": 4.9,
+   "p25": 6.0,
+   "p50": 7.0,
+   "p75": 8.0,
+   "p90": 9.0,
+   "mean": 7.07
+  },
+  "tool_read": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 1.32
+  },
+  "tool_glob": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 3.0,
+   "p90": 4.0,
+   "mean": 2.1
+  },
+  "tool_grep": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.26
+  },
+  "tool_pwsh": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 1.06
+  },
+  "tool_timeline": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 2.0,
+   "p90": 2.0,
+   "mean": 1.36
+  },
+  "tool_get_goal": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.51
+  },
+  "tool_jobs": {
+   "p10": 0.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.9
+  },
+  "tool_write": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 0.69
+  },
+  "tool_inspect_calls": {
+   "p10": 4.0,
+   "p25": 6.0,
+   "p50": 8.0,
+   "p75": 11.0,
+   "p90": 13.0,
+   "mean": 8.52
+  },
+  "helper_defs": {
+   "p10": 1.0,
+   "p25": 4.0,
+   "p50": 8.0,
+   "p75": 11.0,
+   "p90": 13.0,
+   "mean": 7.51
+  },
+  "async_count": {
+   "p10": 0.9,
+   "p25": 3.0,
+   "p50": 5.0,
+   "p75": 7.0,
+   "p90": 8.0,
+   "mean": 4.81
+  },
+  "await_count": {
+   "p10": 4.0,
+   "p25": 6.0,
+   "p50": 10.0,
+   "p75": 15.0,
+   "p90": 17.0,
+   "mean": 10.29
+  },
+  "promise_all": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.93
+  },
+  "for_loops": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 1.49
+  },
+  "while_loops": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 2.0,
+   "p90": 3.0,
+   "mean": 0.99
+  },
+  "map_count": {
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "p75": 9.0,
+   "p90": 11.0,
+   "mean": 5.84
+  },
+  "foreach_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.08
+  },
+  "filter_count": {
+   "p10": 1.0,
+   "p25": 2.0,
+   "p50": 3.0,
+   "p75": 4.0,
+   "p90": 5.0,
+   "mean": 2.83
+  },
+  "slice_count": {
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 11.0,
+   "p75": 14.0,
+   "p90": 17.0,
+   "mean": 10.82
+  },
+  "join_count": {
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 4.5,
+   "p75": 7.0,
+   "p90": 9.0,
+   "mean": 4.94
+  },
+  "split_count": {
+   "p10": 1.0,
+   "p25": 2.0,
+   "p50": 3.5,
+   "p75": 5.0,
+   "p90": 6.0,
+   "mean": 3.68
+  },
+  "json_ops": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 0.63
+  },
+  "object_keys": {
+   "p10": 1.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "p75": 7.0,
+   "p90": 9.0,
+   "mean": 5.11
+  },
+  "array_from": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.0
+  },
+  "question_marks": {
+   "p10": 11.0,
+   "p25": 17.0,
+   "p50": 23.0,
+   "p75": 30.0,
+   "p90": 35.0,
+   "mean": 23.41
+  },
+  "colon_count": {
+   "p10": 37.0,
+   "p25": 51.0,
+   "p50": 66.0,
+   "p75": 80.0,
+   "p90": 98.0,
+   "mean": 72.99
+  },
+  "quote_double": {
+   "p10": 4.0,
+   "p25": 16.0,
+   "p50": 58.0,
+   "p75": 122.0,
+   "p90": 190.2,
+   "mean": 85.01
+  },
+  "quote_single": {
+   "p10": 92.0,
+   "p25": 137.0,
+   "p50": 202.0,
+   "p75": 298.0,
+   "p90": 407.2,
+   "mean": 249.3
+  },
+  "assistant_text_len": {
+   "p10": 27.0,
+   "p25": 48.0,
+   "p50": 61.0,
+   "p75": 73.0,
+   "p90": 84.0,
+   "mean": 58.58
+  },
+  "assistant_reasoning_len": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 25.0,
+   "p90": 64.0,
+   "mean": 20.68
+  },
+  "assistant_reasoning_blocks": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.41
+  },
+  "assistant_tool_blocks": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 1.0
+  },
+  "assistant_output_tokens": {
+   "p10": 1487.0,
+   "p25": 1926.25,
+   "p50": 2590.0,
+   "p75": 3427.0,
+   "p90": 4508.9,
+   "mean": 2864.93
+  }
+ },
+ "recent_stats": {
+  "code_len": {
+   "p10": 172.6,
+   "p25": 314.0,
+   "p50": 561.0,
+   "p75": 1107.0,
+   "p90": 2363.8,
+   "mean": 1039.15
+  },
+  "code_nonspace_len": {
+   "p10": 168.6,
+   "p25": 304.0,
+   "p50": 542.0,
+   "p75": 1048.0,
+   "p90": 2136.8,
+   "mean": 946.16
+  },
+  "code_lines": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 4.0
+  },
+  "code_max_line": {
+   "p10": 150.0,
+   "p25": 266.0,
+   "p50": 506.0,
+   "p75": 961.0,
+   "p90": 1971.8,
+   "mean": 878.63
+  },
+  "code_avg_line": {
+   "p10": 100.0,
+   "p25": 242.0,
+   "p50": 488.0,
+   "p75": 938.0,
+   "p90": 1921.6,
+   "mean": 850.18
+  },
+  "desc_len": {
+   "p10": 14.0,
+   "p25": 16.0,
+   "p50": 19.0,
+   "p75": 21.0,
+   "p90": 23.0,
+   "mean": 21.96
+  },
+  "desc_words": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 2.0,
+   "p90": 3.0,
+   "mean": 1.74
+  },
+  "desc_cn_chars": {
+   "p10": 11.0,
+   "p25": 15.0,
+   "p50": 17.0,
+   "p75": 19.0,
+   "p90": 20.0,
+   "mean": 16.46
+  },
+  "desc_verb_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.56
+  },
+  "code_cn_chars": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 19.0,
+   "p90": 89.0,
+   "mean": 35.57
+  },
+  "code_backticks": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.4
+  },
+  "code_semicolons": {
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "p75": 8.0,
+   "p90": 18.0,
+   "mean": 8.9
+  },
+  "static_tool_calls": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 3.0,
+   "mean": 1.01
+  },
+  "unique_tools": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 0.83
+  },
+  "tool_read": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.16
+  },
+  "tool_glob": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.12
+  },
+  "tool_grep": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.11
+  },
+  "tool_pwsh": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.12
+  },
+  "tool_timeline": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.05
+  },
+  "tool_get_goal": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.02
+  },
+  "tool_jobs": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.04
+  },
+  "tool_write": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.11
+  },
+  "tool_inspect_calls": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 3.0,
+   "p90": 4.0,
+   "mean": 1.91
+  },
+  "helper_defs": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.3
+  },
+  "async_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.27
+  },
+  "await_count": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 4.0,
+   "p90": 6.0,
+   "mean": 3.09
+  },
+  "promise_all": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.18
+  },
+  "for_loops": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.19
+  },
+  "while_loops": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.01
+  },
+  "map_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 0.52
+  },
+  "foreach_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.0
+  },
+  "filter_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.24
+  },
+  "slice_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0,
+   "p90": 2.0,
+   "mean": 0.86
+  },
+  "join_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 0.44
+  },
+  "split_count": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.26
+  },
+  "json_ops": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.14
+  },
+  "object_keys": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.09
+  },
+  "array_from": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 0.01
+  },
+  "question_marks": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 1.0,
+   "mean": 0.62
+  },
+  "colon_count": {
+   "p10": 0.0,
+   "p25": 1.0,
+   "p50": 4.0,
+   "p75": 10.0,
+   "p90": 20.0,
+   "mean": 8.2
+  },
+  "quote_double": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 10.0,
+   "p90": 38.0,
+   "mean": 14.75
+  },
+  "quote_single": {
+   "p10": 2.0,
+   "p25": 6.0,
+   "p50": 14.0,
+   "p75": 32.0,
+   "p90": 69.4,
+   "mean": 28.45
+  },
+  "assistant_text_len": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "mean": 5.89
+  },
+  "assistant_reasoning_len": {
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 32.0,
+   "p90": 86.0,
+   "mean": 36.59
+  },
+  "assistant_reasoning_blocks": {
+   "p10": 0.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 1.02
+  },
+  "assistant_tool_blocks": {
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "mean": 1.0
+  },
+  "assistant_output_tokens": {
+   "p10": 214.0,
+   "p25": 342.0,
+   "p50": 570.0,
+   "p75": 1073.5,
+   "p90": 1999.8,
+   "mean": 933.26
+  }
+ },
+ "simple_rules": {
+  "static_tool_calls>=5": {
+   "n_pred": 1693,
+   "precision": 0.227,
+   "recall": 0.937,
+   "f1": 0.365,
+   "golden_coverage": 0.937,
+   "recent_flagged_full_rate": 0.025
+  },
+  "static_tool_calls>=5 and code_len>=2500": {
+   "n_pred": 614,
+   "precision": 0.609,
+   "recall": 0.912,
+   "f1": 0.73,
+   "golden_coverage": 0.912,
+   "recent_flagged_full_rate": 0.001
+  },
+  "static_tool_calls>=3 and code_len>=1500": {
+   "n_pred": 1149,
+   "precision": 0.345,
+   "recall": 0.966,
+   "f1": 0.508,
+   "golden_coverage": 0.966,
+   "recent_flagged_full_rate": 0.012
+  },
+  "unique_tools>=3 and helper_defs>=2": {
+   "n_pred": 987,
+   "precision": 0.365,
+   "recall": 0.878,
+   "f1": 0.515,
+   "golden_coverage": 0.878,
+   "recent_flagged_full_rate": 0.009
+  }
+ },
+ "models": {
+  "code_only": {
+   "cv": {
+    "n": 10142,
+    "pos": 410,
+    "auc": 0.9963,
+    "ap": 0.9793,
+    "brier": 0.0033,
+    "ece": 0.001,
+    "acc": 0.9952,
+    "prec": 0.9501,
+    "rec": 0.9293,
+    "f1": 0.9396,
+    "auc_ci95": [
+     0.9922,
+     0.9996
+    ]
+   },
+   "seg25_holdout": {
+    "n": 2033,
+    "pos": 362,
+    "auc": 0.958,
+    "ap": 0.7049,
+    "brier": 0.0779,
+    "ece": 0.0517,
+    "acc": 0.9139,
+    "prec": 0.7842,
+    "rec": 0.7127,
+    "f1": 0.7467
+   },
+   "future_holdout": {
+    "n": 8264,
+    "mean_p_golden": 0.0688,
+    "flag_golden_rate": 0.0453,
+    "mean_p_degraded": 0.9312
+   },
+   "cv_seconds": 24.4
+  },
+  "full_style": {
+   "cv": {
+    "n": 10142,
+    "pos": 410,
+    "auc": 0.9978,
+    "ap": 0.9839,
+    "brier": 0.0028,
+    "ece": 0.0007,
+    "acc": 0.9965,
+    "prec": 0.9698,
+    "rec": 0.9415,
+    "f1": 0.9554,
+    "auc_ci95": [
+     0.9942,
+     0.9996
+    ]
+   },
+   "seg25_holdout": {
+    "n": 2033,
+    "pos": 362,
+    "auc": 0.9651,
+    "ap": 0.7599,
+    "brier": 0.0682,
+    "ece": 0.0447,
+    "acc": 0.9183,
+    "prec": 0.7882,
+    "rec": 0.7403,
+    "f1": 0.7635
+   },
+   "future_holdout": {
+    "n": 8264,
+    "mean_p_golden": 0.0624,
+    "flag_golden_rate": 0.0453,
+    "mean_p_degraded": 0.9376
+   },
+   "cv_seconds": 32.6
+  }
+ }
+}
