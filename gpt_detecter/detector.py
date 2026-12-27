@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Calibrated degradation detector for GPT-6.3-Astra DSH run_code calls."""
+"""Calibrated qualification detector for GPT-6.3-Astra DSH run_code calls."""
 import json
 from functools import lru_cache
 from importlib import resources
@@ -36,7 +36,7 @@ def _has_assistant(record):
     return False
 
 def detect_record(record, model='auto', threshold=0.5, include_all_features=False):
-    """Detect a single run_code record (dict with code/description and optional assistant fields)."""
+    """Estimate qualification (actual DSH tool-call count n>=5) of one run_code record."""
     if not isinstance(record, dict):
         raise TypeError('record must be a dict')
     if model == 'auto':
@@ -56,24 +56,24 @@ def detect_record(record, model='auto', threshold=0.5, include_all_features=Fals
     )
     names = bundle.get('features') or (FULL_FEATURES if feature_set == 'full_style' else CODE_FEATURES)
     vec = np.asarray([[feats.get(n, 0) for n in names]], dtype=float)
-    p_golden = float(bundle['model'].predict_proba(vec)[0, 1])
-    p_degraded = 1.0 - p_golden
+    p_qualified = float(bundle['model'].predict_proba(vec)[0, 1])
+    p_degraded = 1.0 - p_qualified
     is_degraded = p_degraded >= threshold
-    confidence = max(p_golden, p_degraded)
+    confidence = max(p_qualified, p_degraded)
     level = 'high' if confidence >= 0.8 else ('medium' if confidence >= 0.6 else 'low')
     key_names = ['code_len','static_tool_calls','unique_tools','helper_defs','await_count','question_marks','tool_inspect_calls','desc_len']
     out = {
         'model': feature_set,
+        'target': 'qualified_n_ge_5',
         'is_degraded': bool(is_degraded),
-        'prediction': 'degraded' if is_degraded else 'full_power_like',
-        'p_golden': round(p_golden, 6),
+        'prediction': 'degraded' if is_degraded else 'qualified',
+        'p_qualified': round(p_qualified, 6),
         'p_degraded': round(p_degraded, 6),
         'confidence': round(confidence, 6),
         'confidence_level': level,
         'threshold': threshold,
-        'simple_fingerprint_rule': bool(feats['static_tool_calls'] >= 5 and feats['code_len'] >= 2500),
         'key_features': {k: feats[k] for k in key_names},
-        'note': 'p_golden is an isotonic-calibrated probability that the call is from the 12-18/19 full-power regime; confidence is max(p_golden, p_degraded). It is not proof of model identity. WARNING: static tools.* counts miss loop/map/helper-amplified tool calls; when actual DSH tool-call count n is available, use n for precise qualification and treat this style score only as triage.'
+        'note': 'p_qualified is an isotonic-calibrated probability that this run_code yields at least 5 actual DSH tool calls (n>=5); model qualification rate = 1 - p_degraded. It is not proof of model identity or IQ. Static tools.* counts miss loop/map/helper-amplified calls: when actual DSH tool-call count n is available, use n directly and treat this style score only as an estimate.'
     }
     if include_all_features:
         out['all_features'] = feats

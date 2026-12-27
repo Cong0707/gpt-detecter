@@ -33,14 +33,16 @@ class TestSyntheticExamples(unittest.TestCase):
         for name in ('synthetic_full_power_like.json', 'synthetic_degraded_like.json'):
             self.assertTrue(self._load(name).get('synthetic'), name)
 
-    def test_full_power_like_is_not_degraded(self):
+    def test_full_power_like_is_qualified(self):
         r = detect_record(self._load('synthetic_full_power_like.json'))
         self.assertFalse(r['is_degraded'], r)
-        self.assertGreater(r['p_golden'], 0.8, r)
+        self.assertEqual(r['prediction'], 'qualified')
+        self.assertGreater(r['p_qualified'], 0.8, r)
 
     def test_degraded_like_is_degraded(self):
         r = detect_record(self._load('synthetic_degraded_like.json'))
         self.assertTrue(r['is_degraded'], r)
+        self.assertEqual(r['prediction'], 'degraded')
         self.assertGreater(r['p_degraded'], 0.8, r)
 
     def test_cli_json(self):
@@ -51,6 +53,14 @@ class TestSyntheticExamples(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         out = json.loads(p.stdout)
         self.assertTrue(out['is_degraded'])
+        self.assertIn('p_qualified', out)
+
+    def test_cli_info(self):
+        p = subprocess.run([sys.executable, '-m', 'gpt_detecter', 'info'], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        info = json.loads(p.stdout)
+        self.assertEqual(info['version'], '0.2.0')
+        self.assertIn('n >= 5', info['target'])
 
 
 if __name__ == '__main__':

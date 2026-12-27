@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpt-detecter"
-version = "0.1.0"
-description = "Detect degraded GPT-6.3-Astra-style DSH run_code calls from calibrated code style features"
+version = "0.2.0"
+description = "Estimate qualified GPT-6.3-Astra-style DSH run_code calls (actual tool-call count n>=5) from calibrated code style features"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Cong0707"}]

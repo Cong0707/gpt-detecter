@@ -36,11 +36,11 @@ def cmd_detect(args):
 def cmd_info(args):
     metrics = artifact_json('astra_metrics.json')
     lib = artifact_json('astra_feature_library.json')
-    print(json.dumps({'models': metrics.get('metrics'), 'primary_feature_set': metrics.get('primary_feature_set'), 'rules': metrics.get('rules'), 'top_features': lib.get('univariate_top', [])[:12], 'golden_n': lib.get('golden_n'), 'degraded_n': lib.get('degraded_n')}, ensure_ascii=False, indent=2))
+    print(json.dumps({'version': metrics.get('version'), 'target': metrics.get('target'), 'dataset': metrics.get('dataset'), 'models': metrics.get('models'), 'primary_feature_set': metrics.get('primary_feature_set'), 'top_features': lib.get('univariate_top', [])[:12], 'qualified_n': lib.get('qualified_n'), 'degraded_n': lib.get('degraded_n')}, ensure_ascii=False, indent=2))
     return 0
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog='gpt-detecter', description='Detect degraded GPT-6.3-Astra-style DSH run_code calls from style features.')
+    p = argparse.ArgumentParser(prog='gpt-detecter', description='Estimate qualified GPT-6.3-Astra-style DSH run_code calls (actual tool-call count n>=5) from calibrated code style features.')
     sub = p.add_subparsers(dest='command', required=True)
     d = sub.add_parser('detect', help='score one record or a JSON batch')
     g = d.add_argument_group('input')
